@@ -1,82 +1,163 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Ikan Sapu-Sapu Dominasi Kali Surabaya | Sensus Ikan 2026</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alarm dari Kali Surabaya: data sensus ikan & mikroplastik</title>
 <style>
-:root{--bg:#f6f3ec;--ink:#1d2a2e;--mut:#5d6b6f;--card:#fff;--line:#d9d4c7;--sak:#c2410c;--lukas:#1e5f74;--monto:#6a994e;--nila:#b08900;--bm:#8e3b8e;--lain:#8a9a9e;--b:#0f766e;--j:#d97706;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10181a;--ink:#eef1ef;--mut:#9fb0b3;--card:#182326;--line:#2c3b3f;--sak:#fb923c;--lukas:#5eb8d4;--monto:#8fc16b;--nila:#e3b836;--bm:#d38ad3;--lain:#7d8f93;--b:#2dd4bf;--j:#fbbf24}}
-:root[data-theme="dark"]{--bg:#10181a;--ink:#eef1ef;--mut:#9fb0b3;--card:#182326;--line:#2c3b3f;--sak:#fb923c;--lukas:#5eb8d4;--monto:#8fc16b;--nila:#e3b836;--bm:#d38ad3;--lain:#7d8f93;--b:#2dd4bf;--j:#fbbf24}
-html{color-scheme:light dark;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Georgia,"Times New Roman",serif}
-main{max-width:860px;margin:0 auto;padding:28px 18px 60px}
-h1{font:800 clamp(28px,6vw,46px)/1.1 "Helvetica Neue",Arial,sans-serif;margin:6px 0 12px;letter-spacing:-.5px}
-h2{font:700 20px/1.25 "Helvetica Neue",Arial,sans-serif;margin:0 0 4px}
-.k{font:700 12px "Helvetica Neue",Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--sak)}
-.lead{font-size:18px;color:var(--mut);margin:0 0 22px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:26px}
-.st{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
-.st b{display:block;font:800 32px/1.1 "Helvetica Neue",Arial,sans-serif}.st span{font:13px "Helvetica Neue",Arial,sans-serif;color:var(--mut)}
-section{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;margin:0 0 18px}
-.sub{color:var(--mut);font-size:14px;margin:0 0 12px}
-svg{width:100%;height:auto;display:block;font-family:"Helvetica Neue",Arial,sans-serif}
-svg text{fill:var(--ink);font-size:12px}svg .m{fill:var(--mut)}
-.lg{display:flex;flex-wrap:wrap;gap:6px 14px;font:13px "Helvetica Neue",Arial,sans-serif;margin-top:8px}.lg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
-.note{font-size:14px;color:var(--mut)}.note li{margin:4px 0}
-.ctl{margin:0 0 16px}.hint{font:13px "Helvetica Neue",Arial,sans-serif;color:var(--mut);margin:0 0 8px}.chip{font:13px "Helvetica Neue",Arial,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:4px 11px;cursor:pointer}.chip[aria-pressed="true"]{background:var(--ink);color:var(--bg)}.chip.off{opacity:.45;text-decoration:line-through}#tip{position:fixed;display:none;pointer-events:none;z-index:9;background:var(--ink);color:var(--bg);font:12px/1.4 "Helvetica Neue",Arial,sans-serif;padding:6px 9px;border-radius:6px;white-space:pre-line;max-width:240px}.src{font:12px "Helvetica Neue",Arial,sans-serif;color:var(--mut);margin-top:8px}
-</style></head><body><main>
-<div class="k">Sensus Ikan 2026</div>
-<h1>Ikan Sapu-Sapu Dominasi Kali Surabaya</h1>
-<p class="lead">Lima hari menebar jala dari Legundi hingga Jagir dan Kali Mas (6–9 November 2026): 188 ikan dari 14 jenis. Separuhnya ikan sapu-sapu (sakarmut).</p>
-<div class="ctl"><p class="hint">Klik segmen atau jenis ikan untuk menyaring semua grafik. Arahkan kursor atau ketuk grafik untuk detail.</p><div class="lg" id="sg"></div><div class="lg" id="lg"></div></div><div class="stats" id="stats"></div>
-<section><h2>Komposisi tangkapan per segmen</h2><p class="sub">Jumlah ikan yang dihitung di tiap segmen sungai</p><div id="c1"></div></section>
-<section><h2>Ikan sapu-sapu mendominasi bagian tengah</h2><p class="sub">Porsi ikan sapu-sapu dalam total tangkapan di tiap segmen (%)</p><div id="c2"></div></section>
-<section><h2>Panjang vs bobot: ikan sapu-sapu jauh lebih besar</h2><p class="sub">Tiap titik adalah satu ikan yang diukur.</p><div id="c3"></div></section>
-<section><h2>Berapa hasil tiap tebaran jala?</h2><p class="sub">Tebaran yang membawa hasil dibanding total tebaran</p><div id="c4"></div></section>
-<section><h2>Rasio kelamin</h2><p class="sub">Hanya sebagian ikan yang jenis kelaminnya dicatat</p><div id="c5"></div></section>
-<section><h2>Catatan metode dan data</h2><ul class="note">
-<li>Ini sampel dari tebaran jala, bukan sensus penuh populasi. Angka menggambarkan tangkapan, bukan jumlah ikan di sungai.</li>
-<li>Data segmen Gubeng–Perak belum tersedia.</li>
-<li>Ikan sapu-sapu: 46 ekor dihitung di Cangkir–Gunung Sari tetapi 36 diukur. Di Legundi–Krikilan dan Krikilan–Cangkir, ikan sapu-sapu (1 dan 14 ekor) hanya dihitung, tidak diukur.</li>
-<li>4 ikan dengan ukuran tidak wajar tidak ditampilkan di grafik panjang-bobot.</li>
-<li>Monto dan Bader Monto digabung dalam grafik.</li>
-</ul><div class="src">Sumber data: Sensus Ikan 2026 ECOTON. Tulisan dan olah data: Abdul Haq.</div></section>
-</main>
+:root{--bg:#fff;--fg:#1a2233;--mut:#5b6678;--line:#dfe4ec;--card:#f5f7fb;--base:#8fa3bf;--acc:#e8590c;--ink:#14213d;
+--fiber:#f2b705;--frag:#1f5fd6;--film:#e02020;--gran:#7030a0}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1a33;--fg:#eef2fa;--mut:#a9b5cc;--line:#2a3a5e;--card:#16264a;--base:#6f86ad;--acc:#ff8a47;--ink:#fff;--fiber:#ffc61a;--frag:#4b8bff}}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:760px;margin:0 auto;padding:12px 14px 20px}
+h1{font-size:1.15rem;margin:4px 0 2px;color:var(--ink)}
+.sub{color:var(--mut);font-size:.85rem;margin:0 0 10px}
+nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;border-bottom:1px solid var(--line);-webkit-overflow-scrolling:touch}
+button{font:inherit;cursor:pointer;color:var(--fg)}
+nav button,.seg button{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 14px;white-space:nowrap;font-size:.9rem}
+nav button[aria-selected=true],.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+h2{font-size:1.05rem;margin:14px 0 4px;color:var(--ink);line-height:1.3}
+.cap{color:var(--mut);font-size:.82rem;margin:4px 0}
+.row{display:grid;grid-template-columns:minmax(84px,30%) 1fr 52px;align-items:center;gap:8px;margin:5px 0;font-size:.88rem;cursor:pointer;border-radius:6px;padding:1px 2px}
+.row:focus-visible,.row.on{outline:2px solid var(--ink)}
+.track{height:20px;background:var(--card);border-radius:4px;display:flex;overflow:hidden;position:relative}
+.track>i{display:block;height:100%;min-width:0;transition:width .35s}
+.v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.mid::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed var(--ink)}
+.lg{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:.8rem;margin:6px 0}
+.lg b{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.det{background:var(--card);border-radius:8px;padding:8px 10px;margin:8px 0;font-size:.88rem;min-height:2.6em}
+.stat{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.stat div{flex:1 1 110px;background:var(--card);border-radius:8px;padding:8px 10px}
+.stat strong{display:block;font-size:1.35rem;color:var(--ink);line-height:1.2}.stat span{font-size:.78rem;color:var(--mut)}
+ul{padding-left:18px;font-size:.88rem}li{margin:4px 0}
+footer{margin-top:14px;font-size:.75rem;color:var(--mut);border-top:1px solid var(--line);padding-top:8px}
+section[hidden]{display:none}
+@media(prefers-reduced-motion:reduce){.track>i{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Kali Surabaya &amp; Kalimas: sensus ikan, kelamin, dan mikroplastik</h1>
+<p class="sub">Sensus Ikan 2026 (ECOTON, PJT I) · hilir Kali Surabaya 6–8 Nov · Kalimas 9 Nov 2026</p>
+<nav role="tablist" id="tabs"></nav>
+
+<section id="t0" role="tabpanel">
+ <div class="seg" id="reg0" aria-label="Pilih sungai"></div>
+ <div class="seg" id="seg0" aria-label="Pilih segmen"></div>
+ <div class="seg" id="mode0" aria-label="Satuan"></div>
+ <h2 id="h0"></h2>
+ <div id="b0"></div>
+ <div class="det" id="d0">Ketuk satu baris untuk rincian.</div>
+ <p class="cap" id="c0"></p>
+</section>
+
+<section id="t1" role="tabpanel" hidden>
+ <h2>Betina mendominasi ikan yang tercatat kelaminnya</h2>
+ <div id="b1"></div>
+ <p class="cap">Garis putus-putus = rasio ideal 50:50 (ECOTON). Hanya ikan yang kelaminnya dicatat yang dihitung.</p>
+ <div class="seg" id="reg1" aria-label="Rincian per jenis"></div>
+ <div id="s1"></div>
+ <div class="lg"><span><b style="background:var(--acc)"></b>Betina</span><span><b style="background:var(--base)"></b>Jantan</span></div>
+ <p class="cap" id="c1"></p>
+</section>
+
+<section id="t2" role="tabpanel" hidden>
+ <div class="seg" id="org2" aria-label="Bagian tubuh ikan"></div>
+ <h2 id="h2"></h2>
+ <div class="stat" id="st2"></div>
+ <div class="lg"><span><b style="background:var(--fiber)"></b>Fiber</span><span><b style="background:var(--frag)"></b>Fragmen</span><span><b style="background:var(--film)"></b>Film</span><span><b style="background:var(--gran)"></b>Granul</span></div>
+ <div id="b2"></div>
+ <div class="det" id="d2">Ketuk satu baris untuk rincian.</div>
+ <p class="cap">Jumlah partikel per jenis, bukan per ikan: jumlah ikan sampel per jenis tidak tersedia, jadi peringkat antarjenis tidak boleh dibaca sebagai tingkat pencemaran relatif.</p>
+</section>
+
+<section id="t3" role="tabpanel" hidden>
+ <h2>Cara membaca data ini</h2>
+ <ul>
+  <li><b>Sensus = gambaran awal.</b> Hasil sangat dipengaruhi alat, upaya, lokasi, waktu, dan kondisi penangkapan; belum cukup untuk menyimpulkan proporsi populasi seluruh sungai.</li>
+  <li><b>Upaya tangkap:</b> Kali Surabaya hilir 55 tebaran jala 15 m; Kalimas 22 tebaran.</li>
+  <li><b>Kelamin:</b> hanya <span id="n3a"></span> dan <span id="n3b"></span> yang tercatat; seluruh sapu-sapu di Kali Surabaya tidak dicatat kelaminnya.</li>
+  <li><b>Mikroplastik:</b> dihitung pada 9 jenis ikan dari saluran cerna (perut) dan daging. Jumlah ikan sampel per jenis tidak tersedia.</li>
+  <li><b>Nama jenis:</b> sapu-sapu = kasap = Sakarmut; Lokas ditulis "Lukas" di data lapangan.</li>
+  <li><b>Sumber:</b> data sensus lapangan ECOTON (Nov 2026) dan infografis mikroplastik; angka diolah ulang dari baris data mentah.</li>
+ </ul>
+</section>
+<footer>Visualisasi data · diperbarui Desember 2026</footer>
+</div>
 <script>
-const DATA={"segs": [{"s": "Legundi-Krikilan", "d": "11-06", "te": 8, "ta": 5, "c": {"Bader Merah": 5, "Sakarmut": 1}}, {"s": "Krikilan-Cangkir", "d": "11-06", "te": 7, "ta": 6, "c": {"Bader Merah": 5, "Sakarmut": 14}}, {"s": "Cangkir-Gunung Sari", "d": "11-07", "te": 32, "ta": 8, "c": {"Bader Merah": 1, "Sakarmut": 46, "Bader Monto": 1, "Jendil": 4, "Lokas": 1, "Muraganting": 1, "Keting": 1, "Nila": 4, "Lele": 2, "Papar": 5}}, {"s": "Gunung Sari-Jagir", "d": "11-08", "te": 8, "ta": null, "c": {"Sakarmut": 1}}, {"s": "Jagir-Gubeng", "d": "11-09", "te": 22, "ta": 22, "c": {"Muraganting": 8, "Keting": 4, "Baung": 1, "Seren": 1, "Bader Merah": 1, "Monto": 12, "Lukas": 25, "Nila": 12, "Sakarmut": 32}}], "pts": [[0, "Bader Merah", "Bader Merah", 23, 18, 0.3, "B", 0], [0, "Bader Merah", "Bader Merah", 27, 21, 0.4, "B", 0], [0, "Bader Merah", "Bader Merah", 25.5, 19.5, 0.3, "B", 0], [0, "Bader Merah", "Bader Merah", 22.5, 18, 0.25, "B", 0], [0, "Bader Merah", "Bader Merah", 24, 18.5, 0.3, "B", 0], [1, "Bader Merah", "Bader Merah", 24.5, 19, 0.38, "B", 0], [1, "Bader Merah", "Bader Merah", 22.5, 17.5, 0.35, "B", 0], [1, "Bader Merah", "Bader Merah", 25, 19.5, 0.3, "J", 0], [1, "Bader Merah", "Bader Merah", 20.5, 16, 0.2, "J", 0], [1, "Bader Merah", "Bader Merah", 23, 18, 0.25, "B", 0], [2, "Bader Merah", "Bader Merah", 25.5, 20, 0.225, "B", 0], [2, "Sakarmut", "Sakarmut", 46.5, 36, 0.76, "", 0], [2, "Sakarmut", "Sakarmut", 44, 35, 0.74, "", 0], [2, "Sakarmut", "Sakarmut", 47, 40, 0.89, "", 0], [2, "Sakarmut", "Sakarmut", 37, 29, 0.47, "", 0], [2, "Sakarmut", "Sakarmut", 40, 32, 0.7, "", 0], [2, "Sakarmut", "Sakarmut", 49, 40.5, 1.05, "", 0], [2, "Sakarmut", "Sakarmut", 53, 42, 1.22, "", 0], [2, "Sakarmut", "Sakarmut", 40, 32, 0.7, "", 0], [2, "Sakarmut", "Sakarmut", 45, 38, 1, "", 0], [2, "Sakarmut", "Sakarmut", 41, 33, 0.7, "", 0], [2, "Sakarmut", "Sakarmut", 49, 40, 0.85, "", 0], [2, "Sakarmut", "Sakarmut", 38, 30, 0.51, "", 0], [2, "Sakarmut", "Sakarmut", 39, 31, 0.62, "", 0], [2, "Sakarmut", "Sakarmut", 36, 28, 0.42, "", 0], [2, "Sakarmut", "Sakarmut", 37, 29, 0.5, "", 0], [2, "Sakarmut", "Sakarmut", 44, 37, 1.1, "", 0], [2, "Sakarmut", "Sakarmut", 42, 34, 0.73, "", 0], [2, "Sakarmut", "Sakarmut", 49, 40, 0.9, "", 0], [2, "Sakarmut", "Sakarmut", 33, 25, 0.35, "", 0], [2, "Sakarmut", "Sakarmut", 34, 26, 0.4, "", 0], [2, "Sakarmut", "Sakarmut", 38, 30, 0.54, "", 0], [2, "Sakarmut", "Sakarmut", 41, 33, 1, "", 0], [2, "Sakarmut", "Sakarmut", 38, 30, 0.53, "", 0], [2, "Sakarmut", "Sakarmut", 39, 31, 0.55, "", 0], [2, "Sakarmut", "Sakarmut", 39, 31, 0.54, "", 0], [2, "Sakarmut", "Sakarmut", 32, 24, 0.24, "", 0], [2, "Sakarmut", "Sakarmut", 45, 38, 1.16, "", 0], [2, "Sakarmut", "Sakarmut", 51, 42, 1.07, "", 0], [2, "Sakarmut", "Sakarmut", 42, 34, 0.72, "", 0], [2, "Sakarmut", "Sakarmut", 47, 40, 0.88, "", 0], [2, "Sakarmut", "Sakarmut", 47, 40, 0.89, "", 0], [2, "Sakarmut", "Sakarmut", 33, 43, 1.225, "", 1], [2, "Sakarmut", "Sakarmut", 53, 43, 1.22, "", 0], [2, "Sakarmut", "Sakarmut", 51, 39, 1, "", 0], [2, "Sakarmut", "Sakarmut", 38, 30, 0.53, "", 0], [2, "Sakarmut", "Sakarmut", 32, 15, 0.25, "", 0], [2, "Bader Monto", "Monto", 18, 14, 0.65, "J", 1], [2, "Jendil", "Lainnya", 34, 30.5, 0.39, "J", 0], [2, "Jendil", "Lainnya", 32, 29, 0.26, "B", 0], [2, "Jendil", "Lainnya", 27, 23.5, 0.14, "B", 0], [2, "Jendil", "Lainnya", 29.5, 25.5, 0.22, "J", 0], [2, "Lokas", "Lainnya", 20.5, 17, 0.13, "B", 0], [2, "Muraganting", "Lainnya", 22, 18, 0.19, "B", 0], [2, "Keting", "Lainnya", 24, 19, 0.13, "B", 0], [2, "Nila", "Nila", 18.5, 15.5, 0.125, "B", 0], [2, "Nila", "Nila", 14, 12, 0.06, "B", 0], [2, "Nila", "Nila", 17, 14, 0.11, "B", 0], [2, "Nila", "Nila", 14.5, 11.5, 0.07, "B", 0], [2, "Lele", "Lainnya", 38, 34.5, 0.46, "J", 0], [2, "Papar", "Lainnya", 30.5, 28, 0.22, "J", 0], [2, "Papar", "Lainnya", 27, 27, 0.17, "B", 0], [2, "Papar", "Lainnya", 31, 31, 0.3, "B", 0], [2, "Papar", "Lainnya", 30.5, 30.5, 0.3, "J", 0], [2, "Papar", "Lainnya", 31.4, 30.2, 0.29000000000000004, "", 0], [4, "Muraganting", "Lainnya", 23, 18, 0.39, "B", 0], [4, "Muraganting", "Lainnya", 21, 17.5, 0.26, "B", 0], [4, "Muraganting", "Lainnya", 25, 20, 0.39, "B", 0], [4, "Muraganting", "Lainnya", 22.5, 18, 0.35, "B", 0], [4, "Muraganting", "Lainnya", 18, 15, 0.07, "B", 0], [4, "Muraganting", "Lainnya", 19, 16, 0.09, "B", 0], [4, "Muraganting", "Lainnya", 20, 16, 0.11, "B", 0], [4, "Muraganting", "Lainnya", 18, 16, 0.07, "B", 0], [4, "Keting", "Lainnya", 18, 14, 0.025, "B", 0], [4, "Keting", "Lainnya", 17, 14, 0.035, "J", 0], [4, "Keting", "Lainnya", 15, 12, 0.02, "J", 0], [4, "Keting", "Lainnya", 14, 11, 0.01, "B", 0], [4, "Baung", "Lainnya", 25, 21, 0.105, "B", 0], [4, "Seren", "Lainnya", 14, 11, 0.025, "B", 0], [4, "Bader Merah", "Bader Merah", 12, 10, 0.015, "B", 0], [4, "Monto", "Monto", 26, 22, 0.29, "B", 0], [4, "Monto", "Monto", 19, 15, 0.085, "J", 0], [4, "Monto", "Monto", 17, 14, 0.075, "J", 0], [4, "Monto", "Monto", 20, 17, 0.146, "B", 0], [4, "Monto", "Monto", 21, 17, 0.125, "B", 0], [4, "Monto", "Monto", 18, 16, 0.08, "B", 0], [4, "Monto", "Monto", 20, 17, 0.138, "B", 0], [4, "Monto", "Monto", 20, 17, 0.115, "B", 0], [4, "Monto", "Monto", 17, 15, 0.07, "B", 0], [4, "Monto", "Monto", 18, 15, 0.07, "B", 0], [4, "Monto", "Monto", 20, 16, 0.08, "J", 0], [4, "Monto", "Monto", 21, 17, 0.13, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.65, "B", 1], [4, "Lukas", "Lukas", 18, 14.5, 0.085, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.076, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.076, "B", 0], [4, "Lukas", "Lukas", 16, 14, 0.056, "J", 0], [4, "Lukas", "Lukas", 17, 14, 0.08, "B", 0], [4, "Lukas", "Lukas", 18, 14, 0.085, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.081, "B", 0], [4, "Lukas", "Lukas", 15, 12.5, 0.025, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.083, "B", 0], [4, "Lukas", "Lukas", 16, 14, 0.056, "B", 0], [4, "Lukas", "Lukas", 16.5, 13, 0.06, "B", 0], [4, "Lukas", "Lukas", 18, 14.5, 0.065, "B", 0], [4, "Lukas", "Lukas", 18, 14.5, 0.07, "B", 0], [4, "Lukas", "Lukas", 18, 15, 0.072, "B", 0], [4, "Lukas", "Lukas", 17.5, 14, 0.074, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.075, "B", 0], [4, "Lukas", "Lukas", 17, 14.5, 0.076, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.071, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.076, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.075, "B", 0], [4, "Lukas", "Lukas", 16, 13.5, 0.068, "B", 0], [4, "Lukas", "Lukas", 16.5, 13.5, 0.07, "B", 0], [4, "Lukas", "Lukas", 17, 14, 0.083, "B", 0], [4, "Lukas", "Lukas", 16, 13.5, 0.056, "B", 0], [4, "Nila", "Nila", 12, 10, 0.023, "B", 0], [4, "Nila", "Nila", 15, 12, 0.05, "B", 0], [4, "Nila", "Nila", 11, 9, 0.02, "B", 0], [4, "Nila", "Nila", 14, 11, 0.045, "B", 0], [4, "Nila", "Nila", 23, 18, 0.245, "B", 0], [4, "Nila", "Nila", 26, 21, 0.27, "J", 0], [4, "Nila", "Nila", 27, 13, 0.095, "B", 0], [4, "Sakarmut", "Sakarmut", 33.5, 25.5, 0.39, "B", 0], [4, "Sakarmut", "Sakarmut", 33, 24.5, 0.295, "B", 0], [4, "Sakarmut", "Sakarmut", 36, 26, 0.5, "B", 0], [4, "Sakarmut", "Sakarmut", 25.5, 17, 0.26, "B", 0], [4, "Sakarmut", "Sakarmut", 38, 30, 0.535, "B", 0], [4, "Sakarmut", "Sakarmut", 37, 29, 0.395, "B", 0], [4, "Sakarmut", "Sakarmut", 30.5, 22, 0.285, "B", 0], [4, "Sakarmut", "Sakarmut", 43, 56, 0.725, "", 1], [4, "Sakarmut", "Sakarmut", 47, 37, 0.645, "", 0], [4, "Sakarmut", "Sakarmut", 48, 38, 0.725, "", 0], [4, "Sakarmut", "Sakarmut", 42, 34, 0.675, "", 0], [4, "Sakarmut", "Sakarmut", 46, 32, 0.726, "", 0], [4, "Sakarmut", "Sakarmut", 34, 26, 0.41, "", 0], [4, "Sakarmut", "Sakarmut", 36, 28, 0.35, "", 0], [4, "Sakarmut", "Sakarmut", 40, 29, 0.51, "", 0], [4, "Sakarmut", "Sakarmut", 37, 27.5, 0.365, "", 0], [4, "Sakarmut", "Sakarmut", 32, 23, 0.33, "", 0], [4, "Sakarmut", "Sakarmut", 37, 28, 0.38, "", 0], [4, "Sakarmut", "Sakarmut", 37, 29, 0.381, "", 0], [4, "Sakarmut", "Sakarmut", 34, 26, 0.38, "", 0], [4, "Sakarmut", "Sakarmut", 41, 30, 0.49, "", 0], [4, "Sakarmut", "Sakarmut", 40, 29, 0.45, "", 0], [4, "Sakarmut", "Sakarmut", 47, 37, 0.74, "", 0], [4, "Sakarmut", "Sakarmut", 47, 28, 0.73, "", 0], [4, "Sakarmut", "Sakarmut", 44, 35, 0.64, "", 0], [4, "Sakarmut", "Sakarmut", 36, 26, 0.35, "", 0], [4, "Sakarmut", "Sakarmut", 46, 35, 0.635, "", 0], [4, "Sakarmut", "Sakarmut", 42, 32, 0.61, "", 0], [4, "Sakarmut", "Sakarmut", 31, 25, 0.255, "", 0], [4, "Sakarmut", "Sakarmut", 32, 22, 0.245, "", 0], [4, "Sakarmut", "Sakarmut", 39, 29, 0.41, "", 0], [4, "Sakarmut", "Sakarmut", 45, 36, 0.865, "", 0]]};
-const GR=["Sakarmut","Lukas","Monto","Nila","Bader Merah","Lainnya"],CV={Sakarmut:"--sak",Lukas:"--lukas",Monto:"--monto",Nila:"--nila","Bader Merah":"--bm",Lainnya:"--lain"};
-const col=g=>`var(${CV[g]})`,G=n=>({"Sakarmut":"Sakarmut","Lukas":"Lukas","Monto":"Monto","Bader Monto":"Monto","Nila":"Nila","Bader Merah":"Bader Merah"})[n]||"Lainnya";
-const nm=g=>g==="Sakarmut"?"Sakarmut/sapu-sapu":g,nf=n=>n.toLocaleString("id-ID");
-const S=DATA.segs.map(s=>{const g={};let t=0;for(const[k,v]of Object.entries(s.c)){g[G(k)]=(g[G(k)]||0)+v;t+=v}return{...s,g,t}});
-let sel=null;const off=new Set(),$=id=>document.getElementById(id),vis=i=>sel===null||sel===i,dim=i=>vis(i)?1:.3,tt=t=>`data-t="${t}"`,NL="&#10;";
-const rl=(s,i,x,y)=>`<text x="${x}" y="${y}" text-anchor="end" data-seg="${i}" style="cursor:pointer;font-weight:${sel===i?700:400}" opacity="${dim(i)}">${s.s}</text>`;
-const tgl=s=>parseInt(s.d.slice(3))+" Nov 2026";
-function ctl(){$("sg").innerHTML=S.map((s,i)=>`<button class="chip" aria-pressed="${sel===i}" data-seg="${i}">${s.s}</button>`).join("")+`<button class="chip" data-reset="1">Setel ulang</button>`;
-$("lg").innerHTML=GR.map(g=>`<button class="chip${off.has(g)?" off":""}" data-g="${g}"><i style="background:${col(g)}"></i>${nm(g)}</button>`).join("")}
-function st(){const V=S.filter((s,i)=>vis(i)),tot=V.reduce((a,s)=>a+s.t,0),sak=V.reduce((a,s)=>a+(s.g.Sakarmut||0),0),sp=new Set(V.flatMap(s=>Object.keys(s.c))).size;
-$("stats").innerHTML=[[nf(tot),"ikan dihitung"],[sp,"jenis ikan"],[tot?Math.round(sak/tot*100)+"%":"-","ikan sapu-sapu ("+sak+" ekor)"],[V.reduce((a,s)=>a+s.te,0),"tebaran jala"]].map(([a,b])=>`<div class="st"><b>${a}</b><span>${b}</span></div>`).join("")}
-function c1(){const W=720,L=150,R=40,rh=40,H=S.length*rh+20,tg=s=>GR.reduce((a,g)=>a+(off.has(g)?0:s.g[g]||0),0),mx=Math.max(1,...S.map(tg));let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Komposisi tangkapan per segmen">`;
-S.forEach((s,i)=>{const y=10+i*rh;o+=rl(s,i,L-8,y+18);let x=L;GR.forEach(g=>{const v=off.has(g)?0:s.g[g]||0;if(!v)return;const w=v/mx*(W-L-R);o+=`<rect x="${x}" y="${y}" width="${w}" height="26" fill="${col(g)}" opacity="${dim(i)}" data-seg="${i}" ${tt(s.s+NL+nm(g)+": "+v+" ikan ("+Math.round(v/s.t*100)+"% dari segmen)")}/>`;x+=w});o+=`<text x="${x+6}" y="${y+18}" class="m" opacity="${dim(i)}">${tg(s)}</text>`});
-$("c1").innerHTML=o+"</svg>"}
-function c2(){const W=720,L=150,R=50,rh=36,H=S.length*rh+10,w=W-L-R;let o=`<svg viewBox="0 0 ${W} ${H}">`;
-S.forEach((s,i)=>{const y=6+i*rh,v=s.g.Sakarmut||0,p=v/s.t;o+=rl(s,i,L-8,y+17)+`<g opacity="${dim(i)}" data-seg="${i}" ${tt(s.s+NL+"Sakarmut/sapu-sapu: "+v+" dari "+s.t+" ikan")}><rect x="${L}" y="${y}" width="${w}" height="24" rx="4" fill="var(--line)"/><rect x="${L}" y="${y}" width="${p*w}" height="24" rx="4" fill="var(--sak)"/><text x="${L+w+6}" y="${y+17}">${Math.round(p*100)}%</text></g>`});
-$("c2").innerHTML=o+`</svg><div class="src">Gunung Sari–Jagir hanya 1 ekor tertangkap, jadi 100% tidak bermakna statistik.</div>`}
-function c3(){const W=720,H=360,L=48,B=36,T=10,R=12,xm=60,ym=1.4,X=v=>L+v/xm*(W-L-R),Y=v=>H-B-v/ym*(H-B-T);let o=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Panjang total terhadap bobot">`;
-for(let k=0;k<=7;k++){const v=k*.2;o+=`<line x1="${L}" x2="${W-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--line)"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="m">${v.toFixed(1)}</text>`}
-for(let v=0;v<=60;v+=10)o+=`<text x="${X(v)}" y="${H-16}" text-anchor="middle" class="m">${v}</text>`;
-o+=`<text x="${(W+L)/2}" y="${H-2}" text-anchor="middle" class="m">Panjang total (cm)</text><text x="12" y="${T+8}" class="m">Bobot (kg)</text>`;let n=0;
-DATA.pts.forEach(([i,sp,g,tl,sl,kg,sx,a])=>{if(a||!vis(i)||off.has(g))return;n++;const t=tt(nm(sp)+" · "+S[i].s+NL+"Panjang total "+tl+" cm, standar "+sl+" cm"+NL+"Bobot "+kg+" kg"+(sx?" · "+(sx==="B"?"Betina":"Jantan"):"")+(a?NL+"⚠ Data janggal, perlu dicek":""));
-o+=a?`<circle cx="${X(tl)}" cy="${Y(kg)}" r="5" fill="none" stroke="${col(g)}" stroke-width="2" ${t}/>`:`<circle cx="${X(tl)}" cy="${Y(kg)}" r="4" fill="${col(g)}" fill-opacity=".75" stroke="transparent" stroke-width="8" ${t}/>`});
-$("c3").innerHTML=o+`</svg><div class="src">${n} ikan ditampilkan. Arahkan kursor atau ketuk titik untuk detail.</div>`}
-function c4(){const W=720,L=150,R=70,rh=36,H=S.length*rh+10,w=W-L-R;let o=`<svg viewBox="0 0 ${W} ${H}">`;
-S.forEach((s,i)=>{const y=6+i*rh;o+=rl(s,i,L-8,y+17);if(s.ta==null){o+=`<text x="${L}" y="${y+17}" class="m" opacity="${dim(i)}" data-seg="${i}" ${tt(s.s+NL+tgl(s)+NL+"Tidak ada hasil tercatat dari "+s.te+" tebaran")}>tidak ada hasil tercatat dari ${s.te} tebaran</text>`;return}
-const p=s.ta/s.te;o+=`<g opacity="${dim(i)}" data-seg="${i}" ${tt(s.s+NL+tgl(s)+NL+s.ta+" dari "+s.te+" tebaran membawa ikan ("+Math.round(p*100)+"%)")}><rect x="${L}" y="${y}" width="${w}" height="24" rx="4" fill="var(--line)"/><rect x="${L}" y="${y}" width="${p*w}" height="24" rx="4" fill="var(--lukas)"/><text x="${L+w+6}" y="${y+17}">${s.ta}/${s.te}</text></g>`});
-$("c4").innerHTML=o+`</svg>`}
-function c5(){const W=720,L=150,R=60,w=W-L-R,rh=36,rows=S.map((s,i)=>{const f=k=>DATA.pts.filter(p=>p[0]===i&&!off.has(p[2])&&p[6]===k).length;return{s,i,b:f("B"),j:f("J")}}).filter(r=>r.b+r.j>0);
-if(!rows.length){$("c5").innerHTML=`<p class="note">Tidak ada data kelamin untuk filter ini.</p>`;return}
-let o=`<svg viewBox="0 0 ${W} ${rows.length*rh+10}">`;
-rows.forEach((r,k)=>{const y=6+k*rh,n=r.b+r.j,b=r.b/n*w;o+=rl(r.s,r.i,L-8,y+17)+`<g opacity="${dim(r.i)}" data-seg="${r.i}" ${tt(r.s.s+NL+"Betina: "+r.b+" · Jantan: "+r.j+NL+Math.round(r.b/n*100)+"% betina")}><rect x="${L}" y="${y}" width="${b}" height="24" fill="var(--b)"/><rect x="${L+b}" y="${y}" width="${w-b}" height="24" fill="var(--j)"/><text x="${L+w+6}" y="${y+17}">n=${n}</text>${r.b?`<text x="${L+6}" y="${y+17}" style="fill:#fff">${r.b}</text>`:""}${r.j?`<text x="${L+w-6}" y="${y+17}" text-anchor="end" style="fill:#fff">${r.j}</text>`:""}</g>`});
-$("c5").innerHTML=o+`</svg><div class="lg"><span><i style="background:var(--b)"></i>Betina</span><span><i style="background:var(--j)"></i>Jantan</span></div>`}
-const tip=document.createElement("div");tip.id="tip";document.body.append(tip);
-function draw(){tip.style.display="none";ctl();st();c1();c2();c3();c4();c5()}
-const mv=e=>{const t=e.target.closest&&e.target.closest("[data-t]");if(!t){tip.style.display="none";return}tip.textContent=t.dataset.t;tip.style.display="block";tip.style.left=Math.max(8,Math.min(e.clientX+14,innerWidth-tip.offsetWidth-8))+"px";tip.style.top=Math.max(8,Math.min(e.clientY+14,innerHeight-tip.offsetHeight-8))+"px"};
-addEventListener("pointermove",mv);addEventListener("pointerdown",mv);
-document.addEventListener("click",e=>{if(e.target.closest("[data-reset]")){sel=null;off.clear();return draw()}const a=e.target.closest("[data-seg]");if(a){const i=+a.dataset.seg;sel=sel===i?null:i;return draw()}const b=e.target.closest("[data-g]");if(b){const g=b.dataset.g;off.has(g)?off.delete(g):off.add(g);draw()}});
-draw();
-</script></body></html>
+const D={"cat":[["Kali Surabaya hilir","Legundi-Krikilan","Bader Merah",5],["Kali Surabaya hilir","Legundi-Krikilan","Sapu-sapu",1],["Kali Surabaya hilir","Krikilan-Cangkir","Bader Merah",5],["Kali Surabaya hilir","Krikilan-Cangkir","Sapu-sapu",14],["Kali Surabaya hilir","Cangkir-Gunung Sari","Bader Merah",1],["Kali Surabaya hilir","Cangkir-Gunung Sari","Sapu-sapu",46],["Kali Surabaya hilir","Cangkir-Gunung Sari","Bader Monto",1],["Kali Surabaya hilir","Cangkir-Gunung Sari","Jendil",4],["Kali Surabaya hilir","Cangkir-Gunung Sari","Lokas",1],["Kali Surabaya hilir","Cangkir-Gunung Sari","Muraganting",1],["Kali Surabaya hilir","Cangkir-Gunung Sari","Keting",1],["Kali Surabaya hilir","Cangkir-Gunung Sari","Nila",4],["Kali Surabaya hilir","Cangkir-Gunung Sari","Lele",2],["Kali Surabaya hilir","Cangkir-Gunung Sari","Papar",5],["Kali Surabaya hilir","Gunung Sari-Jagir","Sapu-sapu",1],["Kalimas","Jagir-Gubeng","Muraganting",8],["Kalimas","Jagir-Gubeng","Keting",4],["Kalimas","Jagir-Gubeng","Baung",1],["Kalimas","Jagir-Gubeng","Seren",1],["Kalimas","Jagir-Gubeng","Bader Merah",1],["Kalimas","Jagir-Gubeng","Monto",12],["Kalimas","Jagir-Gubeng","Lokas",25],["Kalimas","Jagir-Gubeng","Nila",12],["Kalimas","Jagir-Gubeng","Sapu-sapu",32]],"ind":[["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","J"],["Kali Surabaya hilir","Bader Merah","J"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Bader Merah","B"],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Sapu-sapu",null],["Kali Surabaya hilir","Bader Monto","J"],["Kali Surabaya hilir","Jendil","J"],["Kali Surabaya hilir","Jendil","B"],["Kali Surabaya hilir","Jendil","B"],["Kali Surabaya hilir","Jendil","J"],["Kali Surabaya hilir","Lokas","B"],["Kali Surabaya hilir","Muraganting","B"],["Kali Surabaya hilir","Keting","B"],["Kali Surabaya hilir","Nila","B"],["Kali Surabaya hilir","Nila","B"],["Kali Surabaya hilir","Nila","B"],["Kali Surabaya hilir","Nila","B"],["Kali Surabaya hilir","Lele","J"],["Kali Surabaya hilir","Papar","J"],["Kali Surabaya hilir","Papar","B"],["Kali Surabaya hilir","Papar","B"],["Kali Surabaya hilir","Papar","J"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Muraganting","B"],["Kalimas","Keting","B"],["Kalimas","Keting","J"],["Kalimas","Keting","J"],["Kalimas","Keting","B"],["Kalimas","Baung","B"],["Kalimas","Seren","B"],["Kalimas","Bader Merah","B"],["Kalimas","Monto","B"],["Kalimas","Monto","J"],["Kalimas","Monto","J"],["Kalimas","Monto","B"],["Kalimas","Monto","B"],["Kalimas","Monto","B"],["Kalimas","Monto","B"],["Kalimas","Monto","B"],["Kalimas","Monto","B"],["Kalimas","Monto","B"],["Kalimas","Monto","J"],["Kalimas","Monto","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","J"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Lokas","B"],["Kalimas","Nila","B"],["Kalimas","Nila","B"],["Kalimas","Nila","B"],["Kalimas","Nila","B"],["Kalimas","Nila","B"],["Kalimas","Nila","J"],["Kalimas","Nila","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu","B"],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null],["Kalimas","Sapu-sapu",null]],"MP":{"Bader Merah":[[17,1,0,0],[2,0,0,0]],"Lokas":[[14,1,0,0],[1,0,0,0]],"Sapu-sapu":[[12,0,0,0],[4,0,0,0]],"Seren":[[8,0,0,0],[1,0,0,0]],"Muntu/Wader":[[2,4,0,0],[3,0,0,0]],"Muraganting":[[3,2,0,1],[6,0,1,0]],"Keting":[[6,0,0,0],[0,6,1,0]],"Mujaer":[[3,1,0,0],[3,0,0,0]],"Rengkik":[[1,0,0,0],[5,0,0,0]]}};
+const $=s=>document.querySelector(s), fmt=(x,d=1)=>x.toLocaleString('id-ID',{maximumFractionDigits:d});
+const pct=x=>fmt(x*100)+'%';
+const REG=['Kali Surabaya hilir','Kalimas'], SP='Sapu-sapu';
+const S={t:0,reg:0,seg:'Semua',pc:false,sreg:0,org:'Gabungan'};
+function seg(el,items,cur,fn,lab){const e=$(el);e.innerHTML='';items.forEach((t,i)=>{const b=document.createElement('button');b.textContent=lab?lab(t):t;b.setAttribute('aria-pressed',String(i===cur||t===cur));b.onclick=()=>{fn(t,i);render()};e.appendChild(b)})}
+function bar(parent,label,parts,max,val,onclick,cls){
+ const r=document.createElement('div');r.className='row'+(cls?' '+cls:'');r.tabIndex=0;r.setAttribute('role','button');
+ r.innerHTML=`<span>${label}</span><div class="track ${cls==='mid'?'mid':''}">${parts.map(p=>`<i style="width:${max?p[0]/max*100:0}%;background:${p[1]}" title="${p[2]||''}"></i>`).join('')}</div><span class="v">${val}</span>`;
+ if(onclick){r.onclick=()=>{parent.querySelectorAll('.row').forEach(x=>x.classList.remove('on'));r.classList.add('on');onclick()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}}
+ parent.appendChild(r);return r}
+const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---- Tab 0: tangkapan ---- */
+function r0(){
+ const reg=REG[S.reg];
+ const segs=[...new Set(D.cat.filter(c=>c[0]===reg).map(c=>c[1]))];
+ if(!segs.includes(S.seg))S.seg='Semua';
+ seg('#reg0',REG,S.reg,(t,i)=>{S.reg=i},t=>t);
+ seg('#seg0',['Semua',...segs],S.seg,t=>{S.seg=t});
+ seg('#mode0',['Jumlah ekor','Persen'],S.pc?'Persen':'Jumlah ekor',t=>{S.pc=t==='Persen'});
+ const rows=D.cat.filter(c=>c[0]===reg&&(S.seg==='Semua'||c[1]===S.seg));
+ const m={};rows.forEach(c=>m[c[2]]=(m[c[2]]||0)+c[3]);
+ const tot=Object.values(m).reduce((a,b)=>a+b,0),sp=m[SP]||0;
+ const list=Object.entries(m).sort((a,b)=>b[1]-a[1]);
+ $('#h0').textContent=sp?`Sapu-sapu: ${fmt(sp)} dari ${fmt(tot)} ekor (${pct(sp/tot)}) di ${S.seg==='Semua'?reg:'segmen '+S.seg}`:`${fmt(tot)} ekor tertangkap di segmen ${S.seg}; tidak ada sapu-sapu`;
+ const b=$('#b0');b.innerHTML='';const mx=Math.max(...list.map(x=>x[1]));
+ list.forEach(([k,v])=>bar(b,k,[[v,k===SP?cv('--acc'):cv('--base')]],mx,S.pc?pct(v/tot):fmt(v),()=>{$('#d0').textContent=`${k}: ${fmt(v)} ekor dari ${fmt(tot)} (${pct(v/tot)}).`}));
+ $('#c0').textContent=reg==='Kalimas'?'Kalimas: 22 tebaran jala. Satu segmen (Jagir–Gubeng).':'Kali Surabaya hilir: 55 tebaran jala 15 m di empat segmen.';
+}
+/* ---- Tab 1: kelamin ---- */
+function sx(reg,sp){let B=0,J=0;D.ind.forEach(x=>{if(x[0]===reg&&(!sp||x[1]===sp)){if(x[2]==='B')B++;if(x[2]==='J')J++}});return[B,J]}
+function r1(){
+ const b=$('#b1');b.innerHTML='';
+ REG.forEach(g=>{const[B,J]=sx(g),n=B+J,all=D.cat.filter(c=>c[0]===g).reduce((a,c)=>a+c[3],0);
+  const r=bar(b,g,[[B,cv('--acc')],[J,cv('--base')]],n,pct(B/n),null,'mid');
+  r.querySelector('.v').style.width='auto';
+  const c=document.createElement('p');c.className='cap';c.style.margin='0 0 8px';c.textContent=`${B} betina : ${J} jantan, dari ${n} ikan yang tercatat kelaminnya (${all} ikan tertangkap).`;b.appendChild(c)});
+ seg('#reg1',REG,S.sreg,(t,i)=>{S.sreg=i});
+ const g=REG[S.sreg],s=$('#s1');s.innerHTML='';
+ const sps=[...new Set(D.ind.filter(x=>x[0]===g&&x[2]).map(x=>x[1]))].map(k=>[k,...sx(g,k)]).sort((a,b)=>b[1]+b[2]-a[1]-a[2]);
+ sps.forEach(([k,B,J])=>bar(s,k,[[B,cv('--acc')],[J,cv('--base')]],B+J,`${B}:${J}`,null,'mid'));
+ $('#c1').textContent='Angka per jenis kecil; pola ini adalah indikasi, bukan bukti penyebab. Hubungan sebab-akibat memerlukan pemantauan berulang (ECOTON).';
+ const k=REG.map(g=>{const[B,J]=sx(g);return B+J}),t=REG.map(g=>D.cat.filter(c=>c[0]===g).reduce((a,c)=>a+c[3],0));
+ $('#n3a').textContent=`${k[0]} dari ${t[0]} ikan di Kali Surabaya`;$('#n3b').textContent=`${k[1]} dari ${t[1]} ikan di Kalimas`;
+}
+/* ---- Tab 2: mikroplastik ---- */
+const TY=['Fiber','Fragmen','Film','Granul'],TC=()=>[cv('--fiber'),cv('--frag'),cv('--film'),cv('--gran')];
+function r2(){
+ seg('#org2',['Gabungan','Perut','Daging'],S.org,t=>{S.org=t});
+ const get=(k,o)=>{const[p,d]=D.MP[k];return o==='Perut'?p:o==='Daging'?d:p.map((v,i)=>v+d[i])};
+ const rows=Object.keys(D.MP).map(k=>[k,get(k,S.org)]).sort((a,b)=>sum(b[1])-sum(a[1]));
+ const tt=[0,0,0,0];rows.forEach(r=>r[1].forEach((v,i)=>tt[i]+=v));const T=sum(tt);
+ $('#h2').textContent={Gabungan:'Fiber mendominasi mikroplastik di perut dan daging ikan',Perut:'Perut (saluran cerna): fiber hampir 9 dari 10 partikel',Daging:'Daging: fiber tiga perempat, fragmen hampir seperlima'}[S.org];
+ $('#st2').innerHTML=`<div><strong>${T}</strong><span>partikel total</span></div>`+TY.map((t,i)=>tt[i]?`<div><strong>${pct(tt[i]/T)}</strong><span>${t} (${tt[i]} partikel)</span></div>`:'').join('');
+ const b=$('#b2');b.innerHTML='';const mx=Math.max(...rows.map(r=>sum(r[1])));const col=TC();
+ rows.forEach(([k,v])=>bar(b,k,v.map((x,i)=>[x,col[i],TY[i]+': '+x]),mx,sum(v),()=>{$('#d2').textContent=`${k} (${S.org.toLowerCase()}): `+TY.map((t,i)=>v[i]?`${t} ${v[i]}`:'').filter(Boolean).join(', ')+` = ${sum(v)} partikel.`}));
+}
+function sum(a){return a.reduce((x,y)=>x+y,0)}
+/* MP urutan data: [fiber, fragmen, film, granul] */
+const TABS=['Tangkapan','Rasio kelamin','Mikroplastik','Catatan metode'];
+function render(){
+ $('#tabs').innerHTML='';TABS.forEach((t,i)=>{const b=document.createElement('button');b.textContent=t;b.setAttribute('role','tab');b.setAttribute('aria-selected',String(i===S.t));b.onclick=()=>{S.t=i;render()};$('#tabs').appendChild(b)});
+ for(let i=0;i<4;i++)$('#t'+i).hidden=i!==S.t;
+ [r0,r1,r2][S.t]&&[r0,r1,r2][S.t]();if(S.t===3)r1();
+ post()}
+function post(){try{parent.postMessage({type:'iframe-height',height:document.documentElement.scrollHeight},'*')}catch(e){}}
+new ResizeObserver(post).observe(document.body);addEventListener('load',post);
+matchMedia('(prefers-color-scheme:dark)').addEventListener('change',render);
+render();
+</script>
+</body>
+</html>
