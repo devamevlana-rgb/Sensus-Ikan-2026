@@ -44,7 +44,7 @@ section[hidden]{display:none}
 <h1>Kondisi Kali Surabaya-Kali Mas: Ikan Sapu-sapu, Interseks, dan Mikroplastik</h1>
 <p class="sub">Sensus Ikan ECOTON 2026</p>
 <nav role="tablist" id="tabs"></nav>
-
+ 
 <section id="t0" role="tabpanel">
  <div class="seg" id="reg0" aria-label="Pilih sungai"></div>
  <div class="seg" id="seg0" aria-label="Pilih segmen"></div>
@@ -54,7 +54,7 @@ section[hidden]{display:none}
  <div class="det" id="d0">Ketuk satu baris untuk rincian.</div>
  <p class="cap" id="c0"></p>
 </section>
-
+ 
 <section id="t1" role="tabpanel" hidden>
  <h2>Betina mendominasi ikan yang tercatat kelaminnya</h2>
  <div id="b1"></div>
@@ -64,7 +64,7 @@ section[hidden]{display:none}
  <div class="lg"><span><b style="background:var(--acc)"></b>Betina</span><span><b style="background:var(--base)"></b>Jantan</span></div>
  <p class="cap" id="c1"></p>
 </section>
-
+ 
 <section id="t2" role="tabpanel" hidden>
  <div class="seg" id="org2" aria-label="Bagian tubuh ikan"></div>
  <h2 id="h2"></h2>
@@ -74,7 +74,7 @@ section[hidden]{display:none}
  <div class="det" id="d2">Ketuk satu baris untuk rincian.</div>
  <p class="cap">Jumlah partikel per jenis, bukan per ikan: jumlah ikan sampel per jenis tidak tersedia, jadi peringkat antarjenis tidak boleh dibaca sebagai tingkat pencemaran relatif.</p>
 </section>
-
+ 
 <section id="t3" role="tabpanel" hidden>
  <h2>Cara membaca data ini</h2>
  <ul>
@@ -102,7 +102,7 @@ function bar(parent,label,parts,max,val,onclick,cls){
  if(onclick){r.onclick=()=>{parent.querySelectorAll('.row').forEach(x=>x.classList.remove('on'));r.classList.add('on');onclick()};r.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();r.click()}}}
  parent.appendChild(r);return r}
 const cv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-
+ 
 /* ---- Tab 0: tangkapan ---- */
 function r0(){
  const reg=REG[S.reg];
@@ -163,3 +163,4 @@ render();
 </script>
 </body>
 </html>
+ 
